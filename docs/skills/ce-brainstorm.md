@@ -196,6 +196,8 @@ The Phase 4 handoff offers planning, agent doc review, publish to Proof, direct-
 | Existing requirements-only plan path, legacy `*-requirements.md` path, or topic | Resume offer |
 | `output:html` | Write the requirements-only unified plan as a single self-contained HTML file instead of markdown. Exclusive — the artifact is `.md` OR `.html`, never both. Default is markdown. Set `brainstorm_output: html` in `.compound-engineering/config.local.yaml` to make HTML the default. Pipeline mode (LFG, `disable-model-invocation`) always forces markdown so downstream automation gets a stable text shape. |
 
+**Redirecting where the plan is written.** By default the artifact lands in `docs/plans/` in the repo (the same directory `ce-plan` later enriches it in place). Set `brainstorm_output_dir` to change this — an absolute path (`~/notes/plans`) is used as-is, a relative path resolves against the repo root. `.compound-engineering/config.local.yaml` sets this per-repo; a global `~/.compound-engineering/config.yaml` with the same key sets it for every repo at once, with the per-repo file winning if both are set. Keep this in sync with `ce-plan`'s `plan_output_dir` — they operate on the same artifact.
+
 ---
 
 ## FAQ

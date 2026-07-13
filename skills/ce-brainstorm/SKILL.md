@@ -79,9 +79,23 @@ Resolution steps:
 
 The `output:` preference does NOT auto-propagate to `ce-plan` on handoff — ce-plan re-resolves its own `plan_output` config independently. Because both skills now operate on the same unified artifact, an explicit conversion by `ce-plan` must report the old path and new canonical path; pipeline mode may force markdown by writing the canonical markdown plan path and leaving any HTML sibling untouched as non-canonical for automated discovery.
 
+#### 0.0.5 Resolve Plan Output Location
+
+Determine `PLAN_DIR` — the directory the unified plan is written into and resumed from — before Phase 0.1 searches for existing work. Precedence: in-prompt request > user-stated preference > repo config > global config > default (`<repo-root>/docs/plans`). Location resolution is independent of pipeline mode — `PLAN_DIR` resolves the same way whether or not this run is invoked from LFG or a `disable-model-invocation` context; only `OUTPUT_FORMAT` has a pipeline override.
+
+Reuse the repo-root and repo-config read already done in Phase 0.0 — do not re-read `<repo-root>/.compound-engineering/config.local.yaml`.
+
+1. **In-prompt request.** If the user names an explicit output location for this run (a path, or plain language like "save this to my notes vault"), use it and skip the remaining steps.
+2. **User-stated preference.** If this prompt holds no location request, honor a plan/brainstorm output-location preference the user established earlier — earlier in this session, in your memory, or written into their active instructions — that is already in your context. Do not open or search instruction files to find it — act only on a preference already present in your context; if none is, fall through.
+3. **Repo config.** If the config file read in Phase 0.0 has an active (non-commented) `brainstorm_output_dir` key, use its value. Missing, invalid, or commented values fall through silently.
+4. **Global config.** Otherwise, read `~/.compound-engineering/config.yaml` with the native file-read tool (resolve `~` via the shell if the file-read tool does not expand it itself; if the file doesn't exist, fall through). If it has an active `brainstorm_output_dir` key, use its value.
+5. **Default.** Otherwise `PLAN_DIR = <repo-root>/docs/plans`.
+
+An absolute value (starting with `~` or `/`) is used as-is (expand `~` to the user's home directory); a relative value resolves against `<repo-root>`. Create `PLAN_DIR` if it does not exist when writing. Every later reference to `docs/plans/` in this skill and its references means the `PLAN_DIR` resolved here — resume search, superseded-artifact checks, and the write path all operate against `PLAN_DIR`, not a literal `docs/plans/` string, unless `PLAN_DIR` resolved to that default.
+
 #### 0.1 Resume Existing Work When Appropriate
 
-If the user references an existing brainstorm topic or document, or there is an obvious recent matching unified plan in `docs/plans/` with `artifact_contract: ce-unified-plan/v1`, `artifact_readiness: requirements-only`, and `product_contract_source: ce-brainstorm`:
+If the user references an existing brainstorm topic or document, or there is an obvious recent matching unified plan in `PLAN_DIR` with `artifact_contract: ce-unified-plan/v1`, `artifact_readiness: requirements-only`, and `product_contract_source: ce-brainstorm`:
 - Read the document
 - Confirm with the user before resuming: "Found an existing requirements-only plan for [topic]. Should I continue from this, or start fresh?"
 - If resuming, summarize the current state briefly, continue from its existing decisions and outstanding questions, and update the existing document instead of creating a duplicate
@@ -272,7 +286,7 @@ When a doc is warranted, compose it using:
 
 **Write tight.** A section being material is not license to pad it. Hold every kept section to the prose-economy discipline in `references/brainstorm-sections.md`: lead with the decision or outcome, one idea per sentence, a requirement is intent plus at most one qualifier, defer forks to Outstanding Questions rather than specifying both arms, resolve superseded text in place rather than stacking strata. Before declaring the doc written, run the named test there — could a reader find a contradiction in each section in one pass?
 
-Write to `docs/plans/YYYY-MM-DD-NNN-<type>-<topic>-plan.<md|html>` — extension follows `OUTPUT_FORMAT`. Include `artifact_contract: ce-unified-plan/v1`, `artifact_readiness: requirements-only`, and `product_contract_source: ce-brainstorm`. Title is `<Name> - Plan` (matching the H1; no conventional-commit prefix). Keep the doc light and standalone-readable: a Goal Capsule (objective, product authority, open blockers) and the Product Contract. Do **not** emit a Goal Launch Block or Reader Index. See `references/brainstorm-sections.md` — which owns the artifact content rules, including repo-relative file paths inside the doc. When confirming in chat, report the written artifact with its absolute path so the reference is clickable.
+Write to `PLAN_DIR/YYYY-MM-DD-NNN-<type>-<topic>-plan.<md|html>` — extension follows `OUTPUT_FORMAT`, `PLAN_DIR` is the location resolved in Phase 0.0.5 (default `docs/plans/YYYY-MM-DD-NNN-<type>-<topic>-plan`). Include `artifact_contract: ce-unified-plan/v1`, `artifact_readiness: requirements-only`, and `product_contract_source: ce-brainstorm`. Title is `<Name> - Plan` (matching the H1; no conventional-commit prefix). Keep the doc light and standalone-readable: a Goal Capsule (objective, product authority, open blockers) and the Product Contract. Do **not** emit a Goal Launch Block or Reader Index. See `references/brainstorm-sections.md` — which owns the artifact content rules, including repo-relative file paths inside the doc. When confirming in chat, report the written artifact with its absolute path so the reference is clickable.
 
 #### Vocabulary Capture — after the requirements-only unified plan (only if CONCEPTS.md already exists)
 

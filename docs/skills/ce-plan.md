@@ -203,6 +203,8 @@ In universal-planning mode, the U-IDs, dependency ordering, scope boundaries, an
 | `output:html` | Write the plan as a single self-contained HTML file instead of markdown. Exclusive — the plan is `.md` OR `.html`, never both. Default is markdown. Set `plan_output: html` in `.compound-engineering/config.local.yaml` to make HTML the default. Pipeline mode (LFG, `disable-model-invocation`) always forces markdown so downstream automation gets a stable text shape. |
 | `confirm:auto` | Skip the pre-plan scoping-confirmation pause for this run — ce-plan writes the scope summary for itself, records inferred scope under an `Assumptions` section, announces it's proceeding, and keeps going without waiting. Skips only that confirmation; genuine blockers and the post-plan menu still appear. Use `confirm:ask` to force the gate on for one run. Set `plan_skip_scoping_confirm: true` in `.compound-engineering/config.local.yaml` to make skipping the default. |
 
+**Redirecting where the plan is written.** By default the plan lands in `docs/plans/` in the repo. Set `plan_output_dir` to change this — an absolute path (`~/notes/plans`) is used as-is, a relative path resolves against the repo root. `.compound-engineering/config.local.yaml` sets this per-repo; a global `~/.compound-engineering/config.yaml` with the same key sets it for every repo at once (e.g. to route all your plans into a personal notes vault), with the per-repo file winning if both are set.
+
 ---
 
 ## FAQ
