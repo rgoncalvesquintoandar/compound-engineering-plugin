@@ -104,7 +104,7 @@ Based on selection (the bare per-option routing is also stated inline in the SKI
 - **Decide on the review's open items** -> Re-invoke the `ce-doc-review` skill on the plan path **without** `mode:headless` so the interactive routing question and walkthrough fire. The headless pass already applied `safe_auto` fixes and recorded its findings in the session, so the interactive pass picks up where headless stopped — its R29 suppression rule prevents prior-round Skipped/Deferred entries from re-raising. After it returns, re-render this menu with the refreshed counts so the user can pick what to do next.
 - **Create Issue** -> Follow the Issue Creation section below
 - **Publish to Proof — shareable link** -> Load the `ce-proof` skill to publish the plan. Pass:
-  - source file: `docs/plans/<plan_filename>.md`
+  - source file: the actual written path from Phase 3 (`PLAN_DIR/<plan_filename>.md`; `PLAN_DIR` defaults to `docs/plans`, see `SKILL.md` Phase 0.0.6)
   - doc title: `Plan: <plan title from frontmatter>`
   - identity: `ai:compound-engineering` / `Compound Engineering`
 

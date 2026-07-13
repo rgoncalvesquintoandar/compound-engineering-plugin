@@ -36,6 +36,20 @@
 # brainstorm_output: html        # md | html (default: md)
 # ideate_output: md              # md | html (default: html -- ideation docs are human-facing, so HTML is the default; set md to opt out)
 
+# --- Plan/brainstorm output location ---
+# Directory the unified plan artifact (/ce-brainstorm and /ce-plan) is written
+# into and resumed from. Absolute paths (`~/...` or `/...`) are used as-is;
+# relative paths resolve against this repo's root. Missing/invalid/commented
+# -> default `docs/plans`. These same two keys are also read from a global,
+# cross-repo file at `~/.compound-engineering/config.yaml` (same schema, no
+# per-checkout scope) -- set them there once to redirect every repo's output,
+# e.g. to a personal notes vault. A key set in this repo-local file always
+# wins over the global file, so a repo can opt back into in-repo docs/plans
+# even when your global file points elsewhere.
+
+# plan_output_dir: "~/notes/plans"        # absolute or repo-relative (default: docs/plans)
+# brainstorm_output_dir: "~/notes/plans"  # absolute or repo-relative (default: docs/plans)
+
 # --- Fable elevation (Claude Code only) ---
 # Claude Code ONLY; silently ignored on every other harness (Codex, Cursor, ...).
 # When on, /ce-plan and /ce-brainstorm dispatch their reasoning-heavy step (plan

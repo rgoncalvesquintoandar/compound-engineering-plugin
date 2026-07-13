@@ -22,10 +22,12 @@ Sections earn their place by serving one of these audiences. Omit padding.
 
 ## Unified plan skeleton contract
 
-New `ce-brainstorm` outputs live under `docs/plans/` and use the unified plan
-artifact contract:
+New `ce-brainstorm` outputs live under `PLAN_DIR` (resolved in `SKILL.md`
+Phase 0.0.5; default `docs/plans/`) and use the unified plan artifact
+contract:
 
-- **Path:** `docs/plans/YYYY-MM-DD-NNN-<type>-<topic>-plan.<md|html>`.
+- **Path:** `PLAN_DIR/YYYY-MM-DD-NNN-<type>-<topic>-plan.<md|html>` — default
+  `docs/plans/YYYY-MM-DD-NNN-<type>-<topic>-plan.<md|html>`.
 - **`artifact_contract: ce-unified-plan/v1`**.
 - **`artifact_readiness: requirements-only`**.
 - **`product_contract_source: ce-brainstorm`**.

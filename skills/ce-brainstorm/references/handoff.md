@@ -110,7 +110,7 @@ Do not print the closing summary first.
 
 Load the `ce-proof` skill to publish the markdown unified plan. Pass:
 
-- **source file:** `docs/plans/YYYY-MM-DD-NNN-<type>-<topic>-plan.md`
+- **source file:** the actual written path from Phase 3 (`PLAN_DIR/YYYY-MM-DD-NNN-<type>-<topic>-plan.md`; `PLAN_DIR` defaults to `docs/plans`, see `SKILL.md` Phase 0.0.5)
 - **doc title:** `Plan: <topic title> (requirements-only)`
 - **identity:** `ai:compound-engineering` / `Compound Engineering`
 
